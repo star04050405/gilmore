@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>gilmore. 吉尔莫女孩 157 集</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:#F6F1E7;color:#3E3226;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px 70px}
+.hero{padding:40px 0 16px;text-align:center;border-bottom:2px solid #C96F3B}
+.kick{font-size:.6rem;letter-spacing:.4em;color:#9A8C7A;font-family:Courier New,monospace}
+h1{font-size:2.2rem;font-weight:800;margin:8px 0 0;color:#3E3226}
+h1 .g{color:#C96F3B}
+.sub{font-size:.76rem;color:#8A7C6A;margin-top:4px}
+.band{display:flex;justify-content:center;gap:26px;padding-top:10px}
+.bdit .v{font-size:1.35rem;color:#C96F3B}
+.bdit .k{font-size:.55rem;color:#9A8C7A;letter-spacing:.2em;font-family:Courier New,monospace}
+.pbar{width:min(300px,72vw);height:4px;background:#EAE2D2;border-radius:2px;margin:12px auto 0;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,#C96F3B,#E8A65B);border-radius:2px;transition:.4s;width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;background:#FFF;border:1.5px solid #E4DCCB;border-radius:99px;font-size:.72rem;font-weight:700;padding:8px 14px;cursor:pointer;color:#8A7C6A;font-family:inherit}
+.chip.on{background:#C96F3B;border-color:#C96F3B;color:#FFF}
+.season{margin-top:16px}
+.sh2{display:flex;align-items:baseline;gap:8px}
+.sh2 .y{font-size:.86rem;font-weight:800;color:#C96F3B;font-family:Courier New,monospace}
+.sh2 .rc{margin-left:auto;font-size:.58rem;color:#9A8C7A;font-family:Courier New,monospace}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.cell{position:relative;aspect-ratio:1;background:#FFF;border:1.5px solid #E4DCCB;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cell span{font-size:.72rem;font-weight:800;color:#B0A491;font-family:Courier New,monospace}
+.cell.star::after{content:"★";position:absolute;top:2px;right:3px;font-size:.5rem;color:#E8B84B}
+.cell.lit{background:#C96F3B;border-color:#C96F3B}
+.cell.lit span{color:#FFF}
+.cell.star.lit::after{color:#FFE9A8}
+/* 弹层 */
+.sheet{position:fixed;inset:0;background:#00000055;z-index:70;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .inner{background:#FFF;width:100%;border-radius:18px 18px 0 0;padding:22px 18px calc(26px + env(safe-area-inset-bottom));border-top:2.5px solid #C96F3B}
+.sheet .no2{font-size:.6rem;color:#9A8C7A;font-family:Courier New,monospace;letter-spacing:.18em}
+.sheet h3{font-size:1rem;font-weight:800;color:#3E3226;margin:6px 0 2px;font-family:Georgia,"Times New Roman",serif}
+.sheet .gd{font-size:.78rem;color:#5A4E3E;margin-bottom:8px;line-height:1.9}
+.sheet .ser{font-size:.62rem;color:#C96F3B;margin-bottom:14px}
+.sheet .acts{display:flex;gap:10px}
+.abtn{flex:1;border:0;border-radius:99px;font-size:.8rem;font-weight:800;padding:12px;font-family:inherit;cursor:pointer}
+.abtn.main{background:#C96F3B;color:#FFF}
+.abtn.gh{background:#F1EBDD;color:#8A7C6A}
+.badges{margin-top:32px;text-align:center;border-top:2px solid #C96F3B;padding-top:22px}
+.badges h3{font-size:.9rem;letter-spacing:.3em;color:#9A8C7A;font-weight:800}
+.brow{display:flex;gap:11px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.bdg{width:72px;height:72px;border-radius:50%;border:1.4px solid #E4DCCB;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#B0A491;font-size:.42rem;font-family:Courier New,monospace;text-align:center;line-height:1.5}
+.bdg .bi{font-size:.92rem;color:#B0A491}
+.bdg.lit{border-color:#C96F3B;color:#C96F3B;background:rgba(201,111,59,.06)}
+.bdg.lit .bi{color:#C96F3B}
+.foot{text-align:center;padding:26px 0 0;border-top:1px solid #EAE2D2;margin-top:30px}
+.foot p{font-size:.56rem;color:#9A8C7A;line-height:2.2;letter-spacing:.06em}
+#egg{display:none;text-align:center;padding:18px 0 0}
+#egg p{font-size:.78rem;color:#C96F3B;font-family:Georgia,serif;font-style:italic;letter-spacing:.1em}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);background:#C96F3B;color:#FFF;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="hero">
+  <div class="kick">IN STARS HOLLOW · 2000–2007</div>
+  <h1>吉尔莫女孩<span class="g">157</span>集</h1>
+  <div class="sub">七季 + 复活季《四季》· 一格一格点亮</div>
+  <div class="band">
+   <div class="bdit"><div class="v" id="cRead">0</div><div class="k">已看</div></div>
+   <div class="bdit"><div class="v">157</div><div class="k">集</div></div>
+   <div class="bdit"><div class="v" id="cStar">8</div><div class="k">神集</div></div>
+  </div>
+  <div class="pbar"><div class="pfill" id="pf"></div></div>
+  <div class="chips" id="chips"></div>
+ </header>
+ <div id="lv"></div>
+ <div class="badges">
+  <h3>DINER</h3>
+  <div class="brow" id="brow"></div>
+  <div id="egg"><p>“I smell snow.” ❄</p></div>
+ </div>
+ <div class="foot">
+  <p>153 集正剧 + 4 集《一年四季》· 集名/日期/时长 Metacritic 实锤<br>中文梗概只标名场面 · ★=神集 · <span style="color:#C96F3B">gilmore.</span></p>
+ </div>
+</div>
+<div class="sheet" id="sh" onclick="if(event.target===this)closeSheet()">
+ <div class="inner">
+  <div class="no2" id="sNo"></div>
+  <h3 id="sT"></h3>
+  <div class="gd" id="sG"></div>
+  <div class="ser" id="sS"></div>
+  <div class="acts">
+   <button class="abtn main" id="sM" onclick="markCur()">✓ 看过</button>
+   <button class="abtn gh" onclick="closeSheet()">收起</button>
+  </div>
+ </div>
+</div>
+<div id="toast"></div>
+<script src="data.js"></script>
+<script>
+var KEY='gilmore_watch';
+var R={};
+try{R=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function $(i){return document.getElementById(i)}
+function save(){localStorage.setItem(KEY,JSON.stringify(R))}
+var SN={1:'第一季 · 2000-01',2:'第二季 · 2001-02',3:'第三季 · 2002-03',4:'第四季 · 2003-04',5:'第五季 · 2004-05',6:'第六季 · 2005-06',7:'第七季 · 2006-07',8:'复活季 · 一年四季 2016'};
+var FIL=0;
+$('chips').innerHTML='<button class="chip on" onclick="pick(0,this)">全部 157</button>'+[1,2,3,4,5,6,7,8].map(function(k){
+ return '<button class="chip" onclick="pick('+k+',this)">S'+(k==8?'·复活':k)+'</button>'}).join('');
+function render(){
+ var lv=$('lv');lv.innerHTML='';
+ [1,2,3,4,5,6,7,8].forEach(function(k){
+  if(FIL&&k!==FIL)return;
+  var eps=EPISODES.filter(function(e){return e.s===k});
+  var got=eps.filter(function(e){return R[EPISODES.indexOf(e)]}).length;
+  var d=document.createElement('div');d.className='season';
+  d.innerHTML='<div class="sh2"><span class="y">'+SN[k]+'</span><span class="rc">'+got+' / '+eps.length+'</span></div><div class="grid">'
+   +eps.map(function(e){return cell(EPISODES.indexOf(e),e)}).join('')+'</div>';
+  lv.appendChild(d);
+ });
+}
+function cell(i,e){
+ var is=!!R[i];
+ return '<div class="cell'+(is?' lit':'')+(e.star?' star':'')+'" onclick="openSheet('+i+')"><span>'+e.e+'</span></div>';
+}
+function pick(k,el){
+ FIL=k;
+ document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+ el.classList.add('on');render();
+}
+var CUR=0;
+function openSheet(i){
+ CUR=i;var e=EPISODES[i];
+ $('sNo').textContent='S'+(e.s==8?'·复活季':e.s)+' E'+e.e+' · '+e.d+' · '+e.m+' min'+(e.star?' · ★ 神集':'');
+ $('sT').textContent=e.t;
+ $('sG').textContent=e.z||'（这一集的梗概就不剧透了，自己打开看）';
+ $('sS').textContent=e.z?'':'';
+ $('sM').textContent=R[i]?'✓ 看过了':'✓ 看过这集';
+ $('sM').style.background=R[i]?'#F1EBDD':'#C96F3B';
+ $('sM').style.color=R[i]?'#8A7C6A':'#FFF';
+ $('sh').classList.add('on');
+}
+function closeSheet(){$('sh').classList.remove('on')}
+function markCur(){
+ if(R[CUR]){delete R[CUR]}else{R[CUR]=1}
+ save();render();openSheet(CUR);
+ toast(R[CUR]?'☕ '+EPISODES[CUR].t.slice(0,20):'已取消');
+}
+function counts(){
+ var n=Object.keys(R).length;
+ $('cRead').textContent=n;
+ $('pf').style.width=(n/157*100)+'%';
+ if(n>=157){$('egg').style.display='block'}else{$('egg').style.display='none'}
+ badges();
+}
+function badges(){
+ function got(pre){return EPISODES.filter(function(e){return e.s>=pre[0]&&e.s<=pre[1]&&R[EPISODES.indexOf(e)]}).length}
+ function tot(pre){return EPISODES.filter(function(e){return e.s>=pre[0]&&e.s<=pre[1]}).length}
+ var html=[[1,3,'📺','前三季'],[4,6,'☕','中三季'],[7,7,'🎬','第七季'],[8,8,'❄','四季']].map(function(d){
+  var full=got(d)>=tot(d);
+  return '<div class="bdg'+(full?' lit':'')+'"><span class="bi">'+d[2]+'</span><span>'+d[3]+' · '+got(d)+'/'+tot(d)+'</span></div>';
+ }).join('');
+ var fin=Object.keys(R).length>=157;
+ html+='<div class="bdg'+(fin?' lit':'')+'"><span class="bi">🏛️</span><span>荣誉居民 · 157</span></div>';
+ $('brow').innerHTML=html;
+}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1500)}
+render();counts();
+</script>
+</body>
+</html>
